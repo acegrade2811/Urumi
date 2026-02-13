@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-wordpress
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }}-wordpress
+  template:
+    metadata:
+      labels:
+        app: {{ .Release.Name }}-wordpress
+    spec:
+      containers:
+        - name: wordpress
+          image: {{ .Values.wordpress.image }}
+          ports:
+            - containerPort: 80
+          env:
+            - name: WORDPRESS_DB_HOST
+              value: {{ .Release.Name }}-mysql:3306
+            - name: WORDPRESS_DB_USER
+              value: {{ .Values.mysql.user }}
+            - name: WORDPRESS_DB_PASSWORD
+              value: {{ .Values.mysql.password }}
+            - name: WORDPRESS_DB_NAME
+              value: {{ .Values.mysql.database }}
+            - name: WORDPRESS_ADMIN_USER
+              value: {{ .Values.wordpress.username }}
+            - name: WORDPRESS_ADMIN_PASSWORD
+              value: {{ .Values.wordpress.password }}
+            - name: WORDPRESS_ADMIN_EMAIL
+              value: {{ .Values.wordpress.email }}
+          readinessProbe:
+            tcpSocket:
+                port: 80
+            initialDelaySeconds: 30
+            periodSeconds: 10

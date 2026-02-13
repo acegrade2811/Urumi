@@ -1,0 +1,32 @@
+store:
+  host: default.local
+
+wordpress:
+  image: wordpress:6.4-apache
+  username: admin
+  password: admin
+  email: admin@example.com
+
+mysql:
+  image: mysql:8.0
+  rootPassword: rootpassword
+  database: wordpress
+  user: wpuser
+  password: wppassword
+  storage: 1Gi
+
+resources:
+  wordpress:
+    requests:
+      memory: "256Mi"
+      cpu: "200m"
+    limits:
+      memory: "512Mi"
+      cpu: "500m"
+  mysql:
+    requests:
+      memory: "256Mi"
+      cpu: "200m"
+    limits:
+      memory: "512Mi"
+      cpu: "500m"
